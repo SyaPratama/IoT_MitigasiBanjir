@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "OH49E Linear Hall Sensor",
+  "author": "MitigasiBanjir",
+  "pins": ["", "", "", "OUT", "GND", "VCC"],
+  "controls": [
+    {
+      "id": "magneticField",
+      "label": "Magnetic field (mT)",
+      "type": "range",
+      "min": -50,
+      "max": 50,
+      "step": 0.1
+    }
+  ],
+  "display": {
+    "width": 100,
+    "height": 120
+  }
+}

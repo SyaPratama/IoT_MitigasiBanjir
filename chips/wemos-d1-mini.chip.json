@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Wemos D1 Mini",
+  "author": "MitigasiBanjir",
+  "pins": [
+    "RST",
+    "A0",
+    "D0",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "3V3",
+    "5V",
+    "GND",
+    "D4",
+    "D3",
+    "D2",
+    "D1",
+    "RX",
+    "TX"
+  ],
+  "display": {
+    "width": 128,
+    "height": 180
+  }
+}

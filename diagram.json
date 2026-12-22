@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "author": "Copilot",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "chip-wemos-d1-mini",
+      "id": "board",
+      "top": 0,
+      "left": 170,
+      "attrs": {}
+    },
+    {
+      "type": "chip-bmp280",
+      "id": "bmp",
+      "top": 15,
+      "left": 435,
+      "attrs": {}
+    },
+    {
+      "type": "chip-oh49e",
+      "id": "hall",
+      "top": 230,
+      "left": 435,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "board:3V3",
+      "bmp:VCC",
+      "green",
+      []
+    ],
+    [
+      "board:GND",
+      "bmp:GND",
+      "black",
+      []
+    ],
+    [
+      "board:D1",
+      "bmp:SCL",
+      "blue",
+      []
+    ],
+    [
+      "board:D2",
+      "bmp:SDA",
+      "purple",
+      []
+    ],
+    [
+      "board:3V3",
+      "bmp:CSB",
+      "green",
+      []
+    ],
+    [
+      "board:GND",
+      "bmp:SDO",
+      "black",
+      []
+    ],
+    [
+      "board:A0",
+      "hall:OUT",
+      "orange",
+      []
+    ],
+    [
+      "board:3V3",
+      "hall:VCC",
+      "green",
+      []
+    ],
+    [
+      "board:GND",
+      "hall:GND",
+      "black",
+      []
+    ]
+  ]
+}

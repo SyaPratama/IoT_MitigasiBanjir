@@ -1,0 +1,11 @@
+[wokwi]
+version = 1
+
+[chip.wemos-d1-mini]
+binary = 'chips/wemos-d1-mini.chip.wasm'
+
+[chip.oh49e]
+binary = 'chips/oh49e.chip.wasm'
+
+[chip.bmp280]
+binary = 'chips/bmp280.chip.wasm'
