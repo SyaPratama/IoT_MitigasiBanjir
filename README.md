@@ -26,6 +26,101 @@ SX1278/RA-02. Proyek ini juga menyertakan kerangka simulasi Wokwi.
 | Diagram Wokwi | `diagram.json`, `wokwi.toml` | Rangkaian dan registrasi custom chip lokal |
 | Source custom chip | `chips/*.c` | Stub model chip Wemos, OH49E, dan BMP280 |
 
+## Instalasi di Windows, Linux, dan macOS
+
+### Persiapan umum
+
+1. Pasang [Git](https://git-scm.com/downloads) dan
+   [Visual Studio Code](https://code.visualstudio.com/download).
+2. Dari halaman **Extensions** di VS Code, pasang:
+   - [PlatformIO IDE](https://marketplace.visualstudio.com/items?itemName=platformio.platformio-ide)
+   - [Wokwi Simulator](https://marketplace.visualstudio.com/items?itemName=wokwi.wokwi-vscode)
+3. Clone dan buka proyek:
+
+   ```sh
+   git clone https://github.com/SyaPratama/IoT_MitigasiBanjir.git
+   cd IoT_MitigasiBanjir
+   code .
+   ```
+
+4. Tunggu PlatformIO menginisialisasi proyek. Saat build pertama, PlatformIO
+   mengunduh platform, toolchain board, dan library yang terdaftar di
+   `platformio.ini`.
+5. Untuk memakai simulator Wokwi, aktifkan lisensi melalui Command Palette
+   (`Ctrl+Shift+P` pada Windows/Linux atau `Cmd+Shift+P` pada macOS), lalu
+   jalankan **Wokwi: Request a New License** dan ikuti instruksi di browser.
+   Ketersediaan lisensi mengikuti ketentuan Wokwi.
+
+PlatformIO IDE menyediakan workflow build dari dalam VS Code. Jika memilih
+PlatformIO Core CLI mandiri, pasang Python 3 lalu gunakan perintah sesuai OS:
+
+```powershell
+# Windows PowerShell
+py -m pip install --upgrade platformio
+```
+
+```sh
+# Linux atau macOS
+python3 -m pip install --upgrade platformio
+```
+
+Buka terminal baru dan pastikan `pio --version` berhasil. Jika Linux menolak
+instalasi pip global karena dikelola distro, gunakan PlatformIO IDE atau buat
+virtual environment Python untuk PlatformIO.
+
+### Windows
+
+Langkah persiapan umum di atas cukup untuk build firmware dan menjalankan
+simulator dengan custom chip yang sudah tersedia. Perintah `git clone` dan
+`code .` dapat dijalankan dari PowerShell.
+
+Untuk mengubah source custom chip dan membangun ulang file `.wasm`, pasang
+[MSYS2](https://www.msys2.org/). Buka terminal **MSYS2 UCRT64**, lalu jalankan:
+
+```sh
+pacman -Syu
+pacman -S --needed make mingw-w64-ucrt-x86_64-clang mingw-w64-ucrt-x86_64-lld
+```
+
+Tutup dan buka kembali terminal UCRT64 setelah pembaruan MSYS2, lalu jalankan
+`make chips` dari direktori proyek.
+
+### Linux
+
+Pasang Git dan VS Code menggunakan package manager distro atau instruksi resmi,
+kemudian ikuti persiapan umum. Pada Debian/Ubuntu, toolchain custom chip opsional
+dapat dipasang dengan:
+
+```sh
+sudo apt update
+sudo apt install git make clang lld
+```
+
+Pada Fedora, gunakan `sudo dnf install git make clang lld`. Distro lain dapat
+menggunakan package manager masing-masing untuk memasang Git, Make, Clang, dan
+LLD. Setelah itu, jalankan `make chips` dari root proyek bila perlu membangun
+ulang custom chip.
+
+### macOS
+
+Pasang Git dan VS Code dari situs resminya. Jika Git atau tool command-line
+belum tersedia, pasang Xcode Command Line Tools:
+
+```sh
+xcode-select --install
+```
+
+Untuk membangun ulang custom chip, pasang [Homebrew](https://brew.sh/) dan
+toolchain berikut:
+
+```sh
+brew install llvm lld make
+export PATH="$(brew --prefix llvm)/bin:$(brew --prefix lld)/bin:$PATH"
+```
+
+Jalankan `make chips` dari root proyek. Jika `clang`, `wasm-ld`, atau `make`
+tidak ditemukan, pastikan direktori bin Homebrew tersebut ada di `PATH`.
+
 ## Target build
 
 Pasang PlatformIO Core atau gunakan terminal PlatformIO di VS Code. Perintah
@@ -51,7 +146,9 @@ PlatformIO mengambil dependency yang didaftarkan pada `platformio.ini`:
 
 ### Build custom chip Wokwi
 
-Custom chip lokal dibangun menjadi WebAssembly:
+File WebAssembly custom chip sudah disertakan di repository, jadi instalasi
+normal tidak membutuhkan Clang, LLD, atau Make. Toolchain tersebut hanya
+diperlukan jika source custom chip diubah. Untuk membangun ulang:
 
 ```sh
 make chips
