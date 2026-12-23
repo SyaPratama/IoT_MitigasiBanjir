@@ -23,59 +23,66 @@
       "top": 230,
       "left": 435,
       "attrs": {}
+    },
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "host",
+      "top": 230,
+      "left": 170,
+      "attrs": {}
     }
   ],
   "connections": [
     [
-      "board:3V3",
+      "host:3V3",
       "bmp:VCC",
       "green",
       []
     ],
     [
-      "board:GND",
+      "host:GND.1",
       "bmp:GND",
       "black",
       []
     ],
     [
-      "board:D1",
+      "host:D22",
       "bmp:SCL",
       "blue",
       []
     ],
     [
-      "board:D2",
+      "host:D21",
       "bmp:SDA",
       "purple",
       []
     ],
     [
-      "board:3V3",
+      "host:3V3",
       "bmp:CSB",
       "green",
       []
     ],
     [
-      "board:GND",
+      "host:GND.1",
       "bmp:SDO",
       "black",
       []
     ],
     [
-      "board:A0",
+      "host:D34",
       "hall:OUT",
       "orange",
       []
     ],
     [
-      "board:3V3",
+      "host:3V3",
       "hall:VCC",
       "green",
       []
     ],
     [
-      "board:GND",
+      "host:GND.1",
       "hall:GND",
       "black",
       []

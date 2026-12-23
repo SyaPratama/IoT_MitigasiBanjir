@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "name": "Wemos D1 Mini",
+  "name": "Wemos D1 Mini (visual only)",
   "author": "MitigasiBanjir",
   "pins": [
     "RST",
